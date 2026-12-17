@@ -27,12 +27,12 @@ export default function AboutPage() {
       bio: "Sunil is an innovative Software Developer focused on creating robust and efficient software solutions.",
       image: "/sunil.jpeg?height=400&width=400&text=Michael",
     },
-    {
-      name: "Ashish Gupta",
-      position: "UI/UX Designer",
-      bio: "Ashish Gupta is a UI/UX Designer who creates easy-to-use and good-looking designs for websites and apps.",
-      image: "/Industries/ashishGupta-1.png",
-    },
+    // {
+    //   name: "Ashish Gupta",
+    //   position: "UI/UX Designer",
+    //   bio: "Ashish Gupta is a UI/UX Designer who creates easy-to-use and good-looking designs for websites and apps.",
+    //   image: "/Industries/ashishGupta-1.png",
+    // },
     
   ]
 
