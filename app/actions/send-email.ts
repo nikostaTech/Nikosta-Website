@@ -1,16 +1,16 @@
 "use server"
 
 import nodemailer from "nodemailer"
-import { enquirySchema, needs, type Enquiry } from "@/lib/enquiry"
+import { needs, parseEnquiry, type Enquiry } from "@/lib/enquiry"
 
 const escapeHtml = (value: string) =>
   value.replace(/[&<>"']/g, (char) => `&#${char.charCodeAt(0)};`).replace(/\n/g, "<br>")
 
 export async function sendEmail(input: Enquiry): Promise<{ success: boolean }> {
-  const parsed = enquirySchema.safeParse(input)
-  if (!parsed.success) return { success: false }
+  const enquiry = parseEnquiry(input)
+  if (!enquiry) return { success: false }
 
-  const { name, email, phone, company, need, message, website } = parsed.data
+  const { name, email, phone, company, need, message, website } = enquiry
   // Tell bots it worked, so they do not try again.
   if (website) return { success: true }
 

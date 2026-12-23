@@ -1,5 +1,3 @@
-import { z } from "zod"
-
 export const needs = [
   { value: "web-development", label: "Website" },
   { value: "online-store", label: "Online store" },
@@ -10,22 +8,38 @@ export const needs = [
   { value: "not-sure", label: "Not sure yet" },
 ] as const
 
-const line = (max: number) =>
-  z
-    .string()
-    .trim()
-    .max(max)
-    .transform((value) => value.replace(/[\r\n]+/g, " "))
-
-export const enquirySchema = z.object({
-  name: line(120).pipe(z.string().min(1)),
-  email: line(200).pipe(z.string().email()),
-  phone: line(40),
-  company: line(160),
-  need: line(60),
-  message: z.string().trim().min(1).max(5000),
+export interface Enquiry {
+  name: string
+  email: string
+  phone: string
+  company: string
+  need: string
+  message: string
   /** Hidden from people, so only bots fill it in. */
-  website: z.string().max(500),
-})
+  website: string
+}
 
-export type Enquiry = z.input<typeof enquirySchema>
+const limits: Record<keyof Enquiry, number> = {
+  name: 120,
+  email: 200,
+  phone: 40,
+  company: 160,
+  need: 60,
+  message: 5000,
+  website: 500,
+}
+
+/** Returns the cleaned enquiry, or null when it is not valid. The input comes from the browser, so nothing is trusted. */
+export function parseEnquiry(input: unknown): Enquiry | null {
+  if (typeof input !== "object" || input === null) return null
+  const enquiry = {} as Enquiry
+  for (const key of Object.keys(limits) as (keyof Enquiry)[]) {
+    const value = (input as Record<string, unknown>)[key]
+    if (typeof value !== "string") return null
+    const trimmed = value.trim()
+    if (trimmed.length > limits[key]) return null
+    enquiry[key] = key === "message" ? trimmed : trimmed.replace(/[\r\n]+/g, " ")
+  }
+  if (!enquiry.name || !enquiry.message || !/^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]+$/.test(enquiry.email)) return null
+  return enquiry
+}
