@@ -1,9 +1,16 @@
+import type { Metadata } from "next"
 import Image from "next/image"
 import Link from "next/link"
 import { ArrowRight, Award, Globe, Users } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { OurStorySection } from "@/components/our-story-section"
 import { PremiumBackButton } from "@/components/premium-back-button"
+
+export const metadata: Metadata = {
+  title: "About Us: Web & App Development Team in India",
+  description:
+    "Nikosta is a web, app and software development company based in Greater Noida, India, working with clients worldwide. Meet the team and see how we work.",
+}
 
 export default function AboutPage() {
   const team = [
@@ -12,26 +19,26 @@ export default function AboutPage() {
       name: "Aman Kumar Karan",
       position: "Devops Engineer",
       bio: "Aman is a dedicated DevOps Engineer committed to streamlining processes and optimizing system performance.",
-      image: "/amaan.png?height=500&width=400&text=Sarah",
+      image: "/images/amaan.webp",
     },
     
     {
       name: "Vishal Yadav",
       position: "Java Developer",
       bio: "Vishal is a dedicated Java Developer focused on crafting efficient and robust applications through innovative coding practices.",
-      image: "/vishal.jpg?height=400&width=400&text=Sarah",
+      image: "/images/vishal.webp",
     },
     {
       name: "Sunil Kumar",
       position: "Software Developer",
       bio: "Sunil is an innovative Software Developer focused on creating robust and efficient software solutions.",
-      image: "/sunil.jpeg?height=400&width=400&text=Michael",
+      image: "/images/sunil.webp",
     },
     // {
     //   name: "Ashish Gupta",
     //   position: "UI/UX Designer",
     //   bio: "Ashish Gupta is a UI/UX Designer who creates easy-to-use and good-looking designs for websites and apps.",
-    //   image: "/Industries/ashishGupta-1.png",
+    //   image: "/images/ashishgupta-1.webp",
     // },
     
   ]
@@ -49,7 +56,7 @@ export default function AboutPage() {
             <div className="space-y-3 max-w-[800px]">
               <h1 className="text-3xl font-bold tracking-tighter sm:text-5xl md:text-6xl">About Nikosta</h1>
               <p className="text-gray-400 md:text-xl/relaxed">
-                We're a team of technology experts dedicated to helping businesses succeed in the digital era.
+                We're a web, app and software development team based in Greater Noida, India, working with businesses worldwide.
               </p>
             </div>
           </div>
@@ -160,7 +167,7 @@ export default function AboutPage() {
             {team.map((member, index) => (
               <div key={index} className="flex flex-col items-center space-y-4">
                 <div className="relative h-40 w-40 overflow-hidden rounded-full">
-                  <Image src={member.image || "/2128.jpg"} alt={member.name} fill className="object-cover" />
+                  <Image src={member.image || "/images/2128.webp"} alt={member.name} fill className="object-cover" />
                 </div>
                 <div className="text-center">
                   <h3 className="text-xl font-bold">{member.name}</h3>

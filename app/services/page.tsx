@@ -1,13 +1,23 @@
+import type { Metadata } from "next"
 import Link from "next/link"
 import Image from "next/image"
 import { ArrowRight, CheckCircle } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { PremiumBackButton } from "@/components/premium-back-button"
 
+export const metadata: Metadata = {
+  title: "Web, App & Software Development Services",
+  description:
+    "Custom websites, iOS and Android apps, business software, cloud and data analytics services from Nikosta, for clients worldwide. Get a free project estimate.",
+}
+
 export default function ServicesPage() {
   const services = [
     {
       id: "web-development",
+      links: [
+        { href: "/services/web-development", label: "Web development services" },
+      ],
       title: "Web Development",
       description: "Build powerful, scalable websites and web applications that drive business growth.",
       features: [
@@ -18,10 +28,13 @@ export default function ServicesPage() {
         "Responsive & mobile-first design",
         "API development & integration",
       ],
-      image: "/soft.jpg?height=600&width=600&text=Web+Development",
+      image: "/images/soft.webp",
     },
     {
       id: "app-development",
+      links: [
+        { href: "/services/mobile-app-development", label: "Mobile app development services" },
+      ],
       title: "App Development",
       description: "Create intuitive mobile applications that engage users and deliver exceptional experiences.",
       features: [
@@ -32,10 +45,13 @@ export default function ServicesPage() {
         "App maintenance & support",
         "App store optimization",
       ],
-      image: "/cloud.jpg?height=600&width=600&text=App+Development",
+      image: "/images/cloud.webp",
     },
     {
       id: "software-development",
+      links: [
+        { href: "/services/custom-software-development", label: "Custom software development services" },
+      ],
       title: "Custom Software Solutions",
       description: "Tailored software solutions designed to solve your unique business challenges.",
       features: [
@@ -46,10 +62,14 @@ export default function ServicesPage() {
         "Microservices architecture",
         "Cloud-native applications",
       ],
-      image: "/dataanalytics.jpg?height=600&width=600&text=Software+Development",
+      image: "/images/dataanalytics.webp",
     },
     {
       id: "digital-solutions",
+      links: [
+        { href: "/services/cloud-solutions", label: "Cloud services" },
+        { href: "/services/data-analytics", label: "Data analytics services" },
+      ],
       title: "Digital Solutions",
       description: "Comprehensive digital services to elevate your online presence and business operations.",
       features: [
@@ -60,7 +80,7 @@ export default function ServicesPage() {
         "Performance optimization",
         "24/7 technical support",
       ],
-      image: "/cyber.jpg?height=600&width=600&text=Digital+Solutions",
+      image: "/images/cyber.webp",
     },
   ]
 
@@ -188,6 +208,18 @@ export default function ServicesPage() {
                     </li>
                   ))}
                 </ul>
+                <div className="flex flex-wrap gap-x-6 gap-y-2 pt-2">
+                  {service.links.map((link) => (
+                    <Link
+                      key={link.href}
+                      href={link.href}
+                      className="inline-flex items-center font-medium text-blue-600 hover:text-blue-700"
+                    >
+                      {link.label}
+                      <ArrowRight className="ml-1 h-4 w-4" />
+                    </Link>
+                  ))}
+                </div>
               </div>
             </div>
           </div>

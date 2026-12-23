@@ -11,6 +11,7 @@ import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
 import { Mail, MapPin, Phone } from "lucide-react"
 import { PremiumBackButton } from "@/components/premium-back-button"
+import { site } from "@/lib/site"
 
 export default function ContactPage() {
   const [formData, setFormData] = useState({
@@ -26,10 +27,10 @@ export default function ContactPage() {
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target
 
-    // Only allow numbers for phone field
+    // Allow international formats such as +1 (555) 010-0000
     if (name === "phone" && value !== "") {
-      const numericValue = value.replace(/[^0-9]/g, "")
-      setFormData((prev) => ({ ...prev, [name]: numericValue }))
+      const phoneValue = value.replace(/[^0-9+() -]/g, "")
+      setFormData((prev) => ({ ...prev, [name]: phoneValue }))
       return
     }
 
@@ -45,10 +46,6 @@ export default function ContactPage() {
         await sendEmail(formData)
         // Show success notification
         toast.success("Message Sent! Thank you for contacting us.")
-      } catch (error) {
-        console.error(error)
-        toast.error("There was an error sending your message. Please try again later.")
-      } finally {
         setFormData({
           name: "",
           email: "",
@@ -56,6 +53,10 @@ export default function ContactPage() {
           company: "",
           message: "",
         })
+      } catch (error) {
+        console.error(error)
+        toast.error("There was an error sending your message. Please try again later.")
+      } finally {
         setIsSubmitting(false)
       }
     })
@@ -116,7 +117,9 @@ export default function ContactPage() {
                   <Phone className="h-6 w-6 text-black" />
                   <div>
                     <h3 className="font-medium">Phone</h3>
-                    <p className="text-sm text-gray-500">+91 9304163735</p>
+                    <a href={`tel:${site.phone}`} className="text-sm text-gray-500 hover:text-black">
+                      {site.phoneDisplay}
+                    </a>
                   </div>
                 </div>
               </div>
@@ -186,25 +189,12 @@ export default function ContactPage() {
                     <Input
                       id="phone"
                       name="phone"
-                      placeholder="Your phone number"
+                      placeholder="+1 555 010 0000"
                       required
                       type="tel"
-                      pattern="[0-9]*"
-                      inputMode="numeric"
+                      autoComplete="tel"
                       value={formData.phone}
                       onChange={handleChange}
-                      onKeyPress={(e) => {
-                        // Allow only numbers and control keys
-                        if (
-                          !/[0-9]/.test(e.key) &&
-                          e.key !== "Backspace" &&
-                          e.key !== "Delete" &&
-                          e.key !== "ArrowLeft" &&
-                          e.key !== "ArrowRight"
-                        ) {
-                          e.preventDefault()
-                        }
-                      }}
                     />
                   </div>
                   <div className="space-y-2">
