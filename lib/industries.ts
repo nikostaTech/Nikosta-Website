@@ -52,7 +52,6 @@ export const industries = [
       "Reduced administrative burden",
       "Data-driven clinical decisions",
       "Increased operational efficiency",
-      "HIPAA compliance",
     ],
     technologies: ["AI/ML", "IoT", "Cloud Computing", "Big Data", "Mobile Health"],
     image: "/images/healthcare-2.webp",

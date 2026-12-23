@@ -1,69 +1,58 @@
-"use server";
+"use server"
 
-import nodemailer from "nodemailer";
+import nodemailer from "nodemailer"
+import { enquirySchema, needs, type Enquiry } from "@/lib/enquiry"
 
-export async function sendEmail(formData: {
-  name: string;
-  email: string;
-  phone: string;
-  company: string;
-  message: string;
-}) {
-  const { name, email, phone, company, message } = formData;
+const escapeHtml = (value: string) =>
+  value.replace(/[&<>"']/g, (char) => `&#${char.charCodeAt(0)};`).replace(/\n/g, "<br>")
 
-  // Retrieve SMTP settings from environment variables (with defaults)
-  const smtpHost = process.env.SMTP_HOST || "send.one.com";
-  const smtpPort = process.env.SMTP_PORT ? parseInt(process.env.SMTP_PORT) : 587;
-  const smtpUser = process.env.SMTP_USER || "your-full-email@one.com";
-  const smtpPass = process.env.SMTP_PASS || "yourpassword";
+export async function sendEmail(input: Enquiry): Promise<{ success: boolean }> {
+  const parsed = enquirySchema.safeParse(input)
+  if (!parsed.success) return { success: false }
 
-  // For port 587, secure should be false (STARTTLS), for port 465, secure is true
-  const secure = smtpPort === 465;
+  const { name, email, phone, company, need, message, website } = parsed.data
+  // Tell bots it worked, so they do not try again.
+  if (website) return { success: true }
 
-  // Create a nodemailer transporter using the SMTP configuration
+  const smtpHost = process.env.SMTP_HOST || "send.one.com"
+  const smtpPort = process.env.SMTP_PORT ? parseInt(process.env.SMTP_PORT) : 587
+  const smtpUser = process.env.SMTP_USER
+  const smtpPass = process.env.SMTP_PASS
+  if (!smtpUser || !smtpPass) {
+    console.error("Contact form: SMTP_USER and SMTP_PASS are not set")
+    return { success: false }
+  }
+
   const transporter = nodemailer.createTransport({
     host: smtpHost,
     port: smtpPort,
-    secure, // true for port 465, false for 587
-    auth: {
-      user: smtpUser,
-      pass: smtpPass,
-    },
-    tls: {
-      rejectUnauthorized: false, // adjust if stricter certificate validation is needed
-    },
-  });
+    // Port 465 is encrypted from the start; 587 upgrades with STARTTLS.
+    secure: smtpPort === 465,
+    auth: { user: smtpUser, pass: smtpPass },
+    tls: { rejectUnauthorized: false },
+  })
 
-  // Set the sender to your SMTP_USER and add a replyTo with the user's email address
-  const mailOptions = {
-    from: `"Website Contact" <${smtpUser}>`,
-    replyTo: email,
-    to: smtpUser, // receiving email address
-    subject: `New Contact Form Submission from ${name}`,
-    text: `
-Name: ${name}
-Email: ${email}
-Phone: ${phone}
-Company: ${company}
-Message: ${message}
-    `,
-    html: `
-      <p><strong>Name:</strong> ${name}</p>
-      <p><strong>Email:</strong> ${email}</p>
-      <p><strong>Phone:</strong> ${phone}</p>
-      <p><strong>Company:</strong> ${company}</p>
-      <p><strong>Message:</strong> ${message}</p>
-    `,
-  };
+  const rows = [
+    ["Name", name],
+    ["Email", email],
+    ["Phone", phone],
+    ["Company", company],
+    ["Needs", needs.find((item) => item.value === need)?.label ?? ""],
+    ["Message", message],
+  ].filter(([, value]) => value)
 
   try {
-    await transporter.sendMail(mailOptions);
-    return { success: true, message: "Email sent successfully" };
-  } catch (error: any) {
-    console.error("Error sending email:", error);
-    if (error.response) {
-      console.error("SMTP Response:", error.response);
-    }
-    throw new Error("Error sending email");
+    await transporter.sendMail({
+      from: `"Website Contact" <${smtpUser}>`,
+      replyTo: email,
+      to: smtpUser,
+      subject: `New project enquiry from ${name}`,
+      text: rows.map(([label, value]) => `${label}: ${value}`).join("\n"),
+      html: rows.map(([label, value]) => `<p><strong>${label}:</strong> ${escapeHtml(value)}</p>`).join(""),
+    })
+    return { success: true }
+  } catch (error) {
+    console.error("Contact form: sending failed", error)
+    return { success: false }
   }
 }

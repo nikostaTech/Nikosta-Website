@@ -19,6 +19,7 @@ const config = {
       },
     },
     extend: {
+      fontFamily: { sans: ["var(--font-anek)", "system-ui", "sans-serif"] },
       screens: {
         xs: "480px",
       },
@@ -28,6 +29,11 @@ const config = {
         ring: "hsl(var(--ring))",
         background: "hsl(var(--background))",
         foreground: "hsl(var(--foreground))",
+        dye: { DEFAULT: "#212B7C", deep: "#171E5C", soft: "#CDD2F5" },
+        marigold: { DEFAULT: "#FFB21A", deep: "#F29F00" },
+        mist: "#EEF0FA",
+        ink: "#14173A",
+        slate: "#474B6E",
         primary: {
           DEFAULT: "#0070F3",
           foreground: "#FFFFFF",

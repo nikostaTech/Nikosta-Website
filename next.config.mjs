@@ -16,7 +16,9 @@ const nextConfig = {
     ignoreBuildErrors: true,
   },
   images: {
-    unoptimized: true,
+    deviceSizes: [640, 828, 1200, 1600],
+    imageSizes: [160, 384],
+    minimumCacheTTL: 2678400,
   },
   async redirects() {
     return [
