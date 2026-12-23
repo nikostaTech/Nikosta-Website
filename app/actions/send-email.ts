@@ -1,7 +1,7 @@
 "use server"
 
 import nodemailer from "nodemailer"
-import { needs, parseEnquiry, type Enquiry } from "@/lib/enquiry"
+import { parseEnquiry, type Enquiry } from "@/lib/enquiry"
 
 const escapeHtml = (value: string) =>
   value.replace(/[&<>"']/g, (char) => `&#${char.charCodeAt(0)};`).replace(/\n/g, "<br>")
@@ -10,7 +10,7 @@ export async function sendEmail(input: Enquiry): Promise<{ success: boolean }> {
   const enquiry = parseEnquiry(input)
   if (!enquiry) return { success: false }
 
-  const { name, email, phone, company, need, message, website } = enquiry
+  const { name, email, phone, company, message, website } = enquiry
   // Tell bots it worked, so they do not try again.
   if (website) return { success: true }
 
@@ -37,7 +37,6 @@ export async function sendEmail(input: Enquiry): Promise<{ success: boolean }> {
     ["Email", email],
     ["Phone", phone],
     ["Company", company],
-    ["Needs", needs.find((item) => item.value === need)?.label ?? ""],
     ["Message", message],
   ].filter(([, value]) => value)
 

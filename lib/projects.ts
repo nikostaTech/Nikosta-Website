@@ -155,7 +155,7 @@ export const projects: Project[] = [
     solution:
       "We are actively developing a cutting-edge portfolio website featuring advanced gallery systems, optimized video streaming capabilities, integrated client booking and management tools, and a fully responsive design optimized for visual content across all devices.",
     results:
-      "The platform is currently being built with modern technologies and will provide photographers and videographers with a professional online presence to attract clients, showcase their artistic vision, and manage their business operations efficiently.",
+      "🚧 PROJECT IN ACTIVE DEVELOPMENT: The platform is currently being built with modern technologies and will provide photographers and videographers with a professional online presence to attract clients, showcase their artistic vision, and manage their business operations efficiently.",
     technologies: [
       "Next.js",
       "React.js",
@@ -187,7 +187,7 @@ export const projects: Project[] = [
     solution:
       "We are developing an all-in-one event management platform featuring wedding planning tools, vendor marketplace, budget management, timeline coordination, guest management systems, and virtual venue tours to transform dreams into perfectly executed celebrations.",
     results:
-      "The platform will revolutionize wedding and event planning by providing couples with professional-grade tools and expert guidance. With 8+ years of industry experience, Manglam Event will offer end-to-end solutions for creating magical celebrations that reflect each couple's unique love story.",
+      "🚧 PROJECT IN ACTIVE DEVELOPMENT: The platform will revolutionize wedding and event planning by providing couples with professional-grade tools and expert guidance. With 8+ years of industry experience, Manglam Event will offer end-to-end solutions for creating magical celebrations that reflect each couple's unique love story.",
     technologies: [
       "Next.js",
       "React.js",
@@ -206,8 +206,3 @@ export const projects: Project[] = [
     ],
   },
 ]
-
-/** Titles are written "Name - what it is". */
-export const projectName = (project: Project) => project.title.split(" - ")[0]
-export const projectKind = (project: Project) => project.title.split(" - ")[1] ?? project.category
-export const listedProjects = projects.filter((project) => !project.unlisted)

@@ -1,19 +1,8 @@
-export const needs = [
-  { value: "web-development", label: "Website" },
-  { value: "online-store", label: "Online store" },
-  { value: "mobile-app-development", label: "Mobile app" },
-  { value: "custom-software-development", label: "Business software" },
-  { value: "cloud-solutions", label: "Cloud or DevOps" },
-  { value: "data-analytics", label: "Data and dashboards" },
-  { value: "not-sure", label: "Not sure yet" },
-] as const
-
 export interface Enquiry {
   name: string
   email: string
   phone: string
   company: string
-  need: string
   message: string
   /** Hidden from people, so only bots fill it in. */
   website: string
@@ -24,7 +13,6 @@ const limits: Record<keyof Enquiry, number> = {
   email: 200,
   phone: 40,
   company: 160,
-  need: 60,
   message: 5000,
   website: 500,
 }

@@ -5,8 +5,6 @@ export const site = {
   description:
     "Nikosta builds custom websites, mobile apps and business software, with cloud and data analytics services, for clients worldwide. Get a free project estimate.",
   email: "info@nikosta.in",
-  /** Shown on the contact page and offered when the form cannot send. */
-  contactEmail: "admin@nikosta.in",
   phone: "+919693380359",
   phoneDisplay: "+91 96933 80359",
 }
