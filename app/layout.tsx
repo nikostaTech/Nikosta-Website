@@ -8,6 +8,8 @@ import { Toaster } from "react-hot-toast"
 import { SpeedInsights } from "@vercel/speed-insights/next"
 import { Analytics } from "@vercel/analytics/react"
 import type { Metadata } from "next"
+import { JsonLd } from "@/components/json-ld"
+import { organizationJsonLd, site, websiteJsonLd } from "@/lib/site"
 import Script from "next/script"
 
 const inter = Inter({
@@ -17,261 +19,62 @@ const inter = Inter({
 })
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://www.nikosta.in"),
+  metadataBase: new URL(site.url),
   title: {
-    default: "Nikosta - Expert Web Development & App Development Services | Custom Software Solutions",
-    template: "%s | Nikosta - Web & App Development",
+    default: "Nikosta | Web & App Development Company for Businesses Worldwide",
+    template: "%s | Nikosta",
   },
-  description:
-    "Nikosta is a leading web development and app development company specializing in custom websites, mobile applications (iOS & Android), and innovative software solutions. Transform your business with our expert development team.",
-  keywords: [
-    "web development",
-    "app development",
-    "mobile app development",
-    "website development",
-    "custom software development",
-    "iOS app development",
-    "Android app development",
-    "responsive web design",
-    "e-commerce development",
-    "progressive web apps",
-    "PWA development",
-    "cross-platform apps",
-    "React development",
-    "Next.js development",
-    "Node.js development",
-    "full stack development",
-    "frontend development",
-    "backend development",
-    "UI/UX design",
-    "web design services",
-    "mobile app design",
-    "custom web applications",
-    "enterprise software solutions",
-    "cloud solutions",
-    "cloud migration",
-    "AWS services",
-    "Azure solutions",
-    "DevOps services",
-    "API development",
-    "database design",
-    "technology consulting",
-    "digital transformation",
-    "software consulting",
-    "agile development",
-    "web development company",
-    "app development company",
-    "software development agency",
-    "Nikosta",
-    "Nikosta tech",
-  ],
-  authors: [{ name: "Nikosta Team", url: "https://www.nikosta.in/about" }],
-  creator: "Nikosta",
-  publisher: "Nikosta",
+  description: site.description,
+  creator: site.name,
+  publisher: site.name,
   robots: {
     index: true,
     follow: true,
-    nocache: false,
     googleBot: {
       index: true,
       follow: true,
-      noimageindex: false,
       "max-video-preview": -1,
       "max-image-preview": "large",
       "max-snippet": -1,
     },
   },
+  // "./" resolves to the path of the page being rendered, so every page points to itself.
+  alternates: {
+    canonical: "./",
+  },
+  // Title and description are left out here so that each page shares its own.
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://www.nikosta.in",
-    siteName: "Nikosta - Web & App Development",
-    title: "Nikosta - Expert Web Development & App Development Services",
-    description:
-      "Transform your business with Nikosta's professional web development and app development services. We create custom websites, mobile applications, and innovative software solutions tailored to your needs.",
+    url: "./",
+    siteName: site.name,
     images: [
       {
-        url: "https://www.nikosta.in/og-image.jpg",
+        url: "/og-image.jpg",
         width: 1200,
         height: 630,
-        alt: "Nikosta - Web Development & App Development Services",
+        alt: "Nikosta: web and app development for businesses worldwide",
         type: "image/jpeg",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Nikosta - Expert Web Development & App Development",
-    description:
-      "Leading web development and app development company. Custom websites, mobile apps, and software solutions for businesses worldwide.",
-    images: ["https://www.nikosta.in/twitter-image.jpg"],
-    creator: "@nikosta",
-    site: "@nikosta",
+    images: ["/og-image.jpg"],
+    creator: "@Nikosta_tech",
+    site: "@Nikosta_tech",
   },
-  alternates: {
-    canonical: "https://www.nikosta.in",
-    languages: {
-      "en-US": "https://www.nikosta.in",
-    },
-  },
-  category: "Technology",
-  classification: "Web Development & App Development Services",
-  referrer: "origin-when-cross-origin",
   formatDetection: {
     email: false,
     address: false,
     telephone: false,
   },
+  // Set GOOGLE_SITE_VERIFICATION in Vercel to verify the site in Google Search Console.
   verification: {
-    google: "your-google-verification-code",
+    google: process.env.GOOGLE_SITE_VERIFICATION,
   },
   other: {
-    "msapplication-TileColor": "#000000",
-    "theme-color": "#000000",
     "google-adsense-account": "ca-pub-7021621721247184",
-  },
-}
-
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  name: "Nikosta",
-  alternateName: "Nikosta Tech",
-  url: "https://www.nikosta.in",
-  logo: {
-    "@type": "ImageObject",
-    url: "https://www.nikosta.in/logo.png",
-    width: "250",
-    height: "60",
-  },
-  description:
-    "Nikosta is a professional web development and app development company delivering custom websites, mobile applications, and innovative software solutions for businesses worldwide. Expert team specializing in React, Next.js, Node.js, iOS, and Android development.",
-  foundingDate: "2020",
-  slogan: "Transforming Business Through Technology",
-  contactPoint: [
-    {
-      "@type": "ContactPoint",
-      telephone: "+91-XXXXXXXXXX",
-      contactType: "Customer Service",
-      availableLanguage: ["English", "Hindi"],
-      areaServed: "Worldwide",
-    },
-    {
-      "@type": "ContactPoint",
-      contactType: "Sales",
-      email: "info@nikosta.in",
-      availableLanguage: ["English"],
-    },
-  ],
-  address: {
-    "@type": "PostalAddress",
-    addressCountry: "IN",
-    addressRegion: "India",
-  },
-  sameAs: [
-    "https://www.linkedin.com/company/nikosta",
-    "https://twitter.com/nikosta",
-    "https://www.facebook.com/nikosta",
-    "https://github.com/nikosta",
-  ],
-  areaServed: {
-    "@type": "Place",
-    name: "Worldwide",
-  },
-  knowsAbout: [
-    "Web Development",
-    "App Development",
-    "Mobile Application Development",
-    "Software Engineering",
-    "Cloud Computing",
-    "UI/UX Design",
-    "Full Stack Development",
-    "React",
-    "Next.js",
-    "Node.js",
-  ],
-  hasOfferCatalog: {
-    "@type": "OfferCatalog",
-    name: "Technology Solutions & Services",
-    itemListElement: [
-      {
-        "@type": "Offer",
-        itemOffered: {
-          "@type": "Service",
-          name: "Web Development",
-          description:
-            "Professional custom website development with responsive design, modern frameworks (React, Next.js), e-commerce solutions, CMS integration, and progressive web apps (PWA).",
-          serviceType: "Web Development",
-          provider: {
-            "@type": "Organization",
-            name: "Nikosta",
-          },
-          areaServed: "Worldwide",
-        },
-      },
-      {
-        "@type": "Offer",
-        itemOffered: {
-          "@type": "Service",
-          name: "Mobile App Development",
-          description:
-            "Native and cross-platform mobile application development for iOS and Android with expert UI/UX design, app maintenance, and ongoing support.",
-          serviceType: "App Development",
-          provider: {
-            "@type": "Organization",
-            name: "Nikosta",
-          },
-          areaServed: "Worldwide",
-        },
-      },
-      {
-        "@type": "Offer",
-        itemOffered: {
-          "@type": "Service",
-          name: "Cloud Solutions",
-          description:
-            "Scalable cloud infrastructure setup, cloud migration services, serverless architecture, and DevOps implementation on AWS, Azure, and Google Cloud.",
-          serviceType: "Cloud Computing",
-          provider: {
-            "@type": "Organization",
-            name: "Nikosta",
-          },
-        },
-      },
-      {
-        "@type": "Offer",
-        itemOffered: {
-          "@type": "Service",
-          name: "Custom Software Development",
-          description:
-            "Tailored software solutions, enterprise applications, API development, database design, and full-stack development services.",
-          serviceType: "Software Development",
-          provider: {
-            "@type": "Organization",
-            name: "Nikosta",
-          },
-        },
-      },
-      {
-        "@type": "Offer",
-        itemOffered: {
-          "@type": "Service",
-          name: "UI/UX Design",
-          description:
-            "User-centered design services for web and mobile applications, wireframing, prototyping, and complete design systems.",
-          serviceType: "Design Services",
-          provider: {
-            "@type": "Organization",
-            name: "Nikosta",
-          },
-        },
-      },
-    ],
-  },
-  aggregateRating: {
-    "@type": "AggregateRating",
-    ratingValue: "4.9",
-    reviewCount: "50",
   },
 }
 
@@ -288,12 +91,9 @@ export default function RootLayout({
         <link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32x32.png" />
         <link rel="icon" type="image/png" sizes="16x16" href="/favicon/favicon-16x16.png" />
         <link rel="manifest" href="/favicon/site.webmanifest" />
-        <link rel="mask-icon" href="/favicon/safari-pinned-tab.svg" color="#5bbad5" />
         <link rel="shortcut icon" href="/favicon/favicon.ico" />
 
         {/* Preconnect to external domains */}
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link rel="preconnect" href="https://www.googletagmanager.com" />
         <link rel="preconnect" href="https://www.google-analytics.com" />
 
@@ -301,38 +101,8 @@ export default function RootLayout({
         <link rel="dns-prefetch" href="//www.googletagmanager.com" />
         <link rel="dns-prefetch" href="//www.google-analytics.com" />
 
-        {/* Structured Data - Enhanced for web and app development */}
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "BreadcrumbList",
-              itemListElement: [
-                {
-                  "@type": "ListItem",
-                  position: 1,
-                  name: "Home",
-                  item: "https://www.nikosta.in",
-                },
-                {
-                  "@type": "ListItem",
-                  position: 2,
-                  name: "Services",
-                  item: "https://www.nikosta.in/services",
-                },
-                {
-                  "@type": "ListItem",
-                  position: 3,
-                  name: "About",
-                  item: "https://www.nikosta.in/about",
-                },
-              ],
-            }),
-          }}
-        />
+        <JsonLd data={organizationJsonLd} />
+        <JsonLd data={websiteJsonLd} />
 
         {/* Additional Meta Tags */}
         <meta name="application-name" content="Nikosta" />
@@ -345,28 +115,6 @@ export default function RootLayout({
         <meta name="msapplication-tap-highlight" content="no" />
         <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
         <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
-
-        <meta httpEquiv="content-language" content="en-US" />
-        <meta name="language" content="English" />
-        <meta name="geo.region" content="IN" />
-        <meta name="geo.placename" content="India" />
-
-        <meta name="rating" content="general" />
-        <meta name="distribution" content="global" />
-        <meta name="coverage" content="Worldwide" />
-        <meta name="target" content="all" />
-        <meta name="HandheldFriendly" content="true" />
-
-        {/* Business/Organization Tags */}
-        <meta property="business:contact_data:country_name" content="India" />
-        <meta property="og:type" content="website" />
-        <meta property="og:site_name" content="Nikosta - Web & App Development" />
-
-        <meta property="article:publisher" content="https://www.nikosta.in" />
-        <meta property="article:author" content="Nikosta Team" />
-
-        {/* Preload critical resources */}
-        <link rel="preload" href="/fonts/inter-var.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
 
         <Script id="gtm-head" strategy="afterInteractive">
           {`

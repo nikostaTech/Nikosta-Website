@@ -22,7 +22,7 @@ interface TestimonialProps {
 
 const testimonials: TestimonialProps[] = [
   {
-    image: "/barub.jpg?auto=compress&cs=tinysrgb&dpr=1&w=500",
+    image: "/images/barub.webp",
     testimonial:
       "Very good work! They made my website fast and easy to use. I am very happy with their service. ",
     name: "Suman Gaurav",
@@ -30,7 +30,7 @@ const testimonials: TestimonialProps[] = [
     company: "Chilly Restaurant",
   },
   {
-    image: "/aakash.jpg?auto=compress&cs=tinysrgb&dpr=3&h=750&w=1260",
+    image: "/images/aakash.webp",
     testimonial:
       "They built a stunning, responsive website for me, boosting local visibility, customer engagement, and footfall with an elegant menu showcase and seamless reservation experience.",
     name: "Aakash Trivedi",
@@ -38,7 +38,7 @@ const testimonials: TestimonialProps[] = [
     company: "Tradeneeti",
   },
   {
-    image: "/jija.jpg?auto=compress&cs=tinysrgb&dpr=1&w=500",
+    image: "/images/jija.webp",
     testimonial:
       "Nikosta ke cybersecurity solutions ne hamare data protection framework ko kaafi mazboot banaya. Unki proactive approach se hamare operations safe rahe..",
     name: "Varun Kumar",
@@ -46,7 +46,7 @@ const testimonials: TestimonialProps[] = [
     company: "Healthcare Systems",
   },
   {
-    image: "/ranidi.JPG?auto=compress&cs=tinysrgb&dpr=1&w=500",
+    image: "/images/ranidi.webp",
     testimonial:
       "Nikosta built an exceptional website for Taxall—smart, efficient, and user-friendly. Their AI expertise, timely delivery, and professional support truly exceeded expectations. Highly recommended partner!",
     name: "Priyanka Rani",
@@ -54,7 +54,7 @@ const testimonials: TestimonialProps[] = [
     company: "Taxall",
   },
   {
-    image: "/badema.png?auto=compress&cs=tinysrgb&dpr=1&w=500",
+    image: "/images/badema.webp",
     testimonial:
       "They transformed Tradeneeti with a robust digital platform offering live updates, expert-led courses, and demo trading tools—greatly boosting engagement, learning outcomes, and trader confidence.",
     name: "Gaurav Kumar",
@@ -62,7 +62,7 @@ const testimonials: TestimonialProps[] = [
     company: "Manglam Events ",
   },
   {
-    image: "/Priyadi.png?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    image: "/images/priyadi.webp",
     testimonial:
       "Great team! They helped me a lot. My online shop is working very well now. Thank you so much!",
     name: "Priya Upadhyay",

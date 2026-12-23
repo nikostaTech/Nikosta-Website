@@ -1,22 +1,30 @@
+// Case studies used to live at numbered addresses.
+const oldPortfolioPaths = {
+  1: 'taxall',
+  2: 'tradeneeti',
+  3: 'chilli-restaurant',
+  4: 'maa-ahilya-bai-hospital',
+  5: 'skin-cancer-classification',
+  6: 'speaking-warrior',
+  7: 'ms-video',
+  8: 'manglam-event',
+}
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  eslint: {
-    ignoreDuringBuilds: true,
-  },
   typescript: {
     ignoreBuildErrors: true,
   },
   images: {
-    domains: ['placeholder.svg'],
     unoptimized: true,
   },
   async redirects() {
     return [
-      {
-        source: '/www.nikosta.in/:path*',
-        destination: 'https://nikosta.in/:path*',
+      ...Object.entries(oldPortfolioPaths).map(([id, slug]) => ({
+        source: `/portfolio/${id}`,
+        destination: `/portfolio/${slug}`,
         permanent: true,
-      },
+      })),
       {
         source: '/:path*',
         has: [

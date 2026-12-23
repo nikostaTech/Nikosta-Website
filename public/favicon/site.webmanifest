@@ -1,7 +1,7 @@
 {
-  "name": "Nikosta - Advanced Technology Solutions",
+  "name": "Nikosta",
   "short_name": "Nikosta",
-  "description": "Nikosta delivers cutting-edge technology solutions including software development, cloud services, AI integration, and digital transformation for enterprises worldwide.",
+  "description": "Web, app and software development for businesses worldwide.",
   "icons": [
     {
       "src": "/favicon/android-chrome-192x192.png",
@@ -23,19 +23,9 @@
   "start_url": "/",
   "scope": "/",
   "lang": "en",
-  "categories": ["business", "technology", "productivity"],
-  "screenshots": [
-    {
-      "src": "/screenshots/desktop.png",
-      "sizes": "1280x720",
-      "type": "image/png",
-      "form_factor": "wide"
-    },
-    {
-      "src": "/screenshots/mobile.png",
-      "sizes": "375x667",
-      "type": "image/png",
-      "form_factor": "narrow"
-    }
+  "categories": [
+    "business",
+    "technology",
+    "productivity"
   ]
 }

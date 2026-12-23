@@ -56,7 +56,7 @@ export function OurStorySection() {
           <div className="flex flex-col space-y-10">
             <div className="relative h-[350px] w-full overflow-hidden rounded-xl shadow-xl">
               <Image
-                src="/our story.jpg?height=700&width=700&text=Our+Team"
+                src="/images/our-story.webp"
                 alt="Our Team"
                 fill
                 className="object-cover"

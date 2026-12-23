@@ -92,7 +92,7 @@ export default function Home() {
       color: "from-blue-500 to-indigo-600",
       iconColor: "text-blue-500",
       bgGradient: "from-blue-500/10 to-indigo-600/5",
-      link: "/services#web-development",
+      link: "/services/web-development",
     },
     {
       icon: Smartphone,
@@ -102,7 +102,7 @@ export default function Home() {
       color: "from-cyan-500 to-blue-600",
       iconColor: "text-cyan-500",
       bgGradient: "from-cyan-500/10 to-blue-600/5",
-      link: "/services#app-development",
+      link: "/services/mobile-app-development",
     },
     {
       icon: Cloud,
@@ -112,7 +112,7 @@ export default function Home() {
       color: "from-purple-500 to-indigo-600",
       iconColor: "text-purple-500",
       bgGradient: "from-purple-500/10 to-indigo-600/5",
-      link: "/services#cloud-solutions",
+      link: "/services/cloud-solutions",
     },
     {
       icon: Database,
@@ -122,28 +122,28 @@ export default function Home() {
       color: "from-red-500 to-pink-600",
       iconColor: "text-red-500",
       bgGradient: "from-red-500/10 to-pink-600/5",
-      link: "/services#data-analytics",
+      link: "/services/data-analytics",
     },
   ]
 
   const caseStudies = [
     {
-      id: 1,
-      title: "MAA AHILYA BAI HOSPITAL",
+      slug: "maa-ahilya-bai-hospital",
+      title: "Maa Ahilya Bai Hospital",
       category: "Medical",
-      image: "/hospital.png",
+      image: "/images/hospital.webp",
     },
     {
-      id: 2,
+      slug: "chilli-restaurant",
       title: "Chilli Restaurant",
       category: "Restaurant website",
-      image: "/chilli.png",
+      image: "/images/chilli.webp",
     },
     {
-      id: 3,
+      slug: "taxall",
       title: "Taxall",
       category: "Finance Solutions",
-      image: "/taxall23.png",
+      image: "/images/taxall23.webp",
     },
   ]
 
@@ -167,7 +167,7 @@ export default function Home() {
                   Expert Web & App Development Services
                 </Badge>
                 <h1 className="text-4xl font-bold tracking-tighter sm:text-5xl md:text-6xl xl:text-7xl text-white leading-tight text-balance">
-                  Build Your Next Digital Product With{" "}
+                  Web & App Development for Businesses Worldwide, With{" "}
                 </h1>
                 <span className="typing-text-container text-4xl font-bold tracking-tighter sm:text-5xl md:text-6xl xl:text-7xl">
                   <TypingEffect
@@ -179,8 +179,8 @@ export default function Home() {
                   />
                 </span>
                 <p className="max-w-[600px] text-gray-300 text-lg md:text-xl leading-relaxed text-pretty">
-                  Transform your business with custom web development and mobile app solutions. We deliver scalable,
-                  high-performance applications that drive growth and exceed expectations.
+                  Nikosta designs and builds custom websites, mobile apps and business software, plus the cloud and data
+                  analytics behind them. We are based in India and work with clients around the world.
                 </p>
                 {/* Trust indicators below hero text */}
                 <div className="flex flex-wrap items-center gap-6 pt-4">
@@ -480,14 +480,14 @@ export default function Home() {
           <div className="mx-auto grid max-w-5xl items-center gap-6 py-12 md:grid-cols-2 lg:grid-cols-3">
             {caseStudies.map((study) => (
               <Link
-                href={`/portfolio/${study.id}`}
-                key={study.id}
+                href={`/portfolio/${study.slug}`}
+                key={study.slug}
                 className="group relative overflow-hidden rounded-lg shadow-lg transition-all hover:shadow-xl"
               >
                 <div className="aspect-video overflow-hidden">
                   <Image
                     src={study.image || "/placeholder.svg"}
-                    alt={study.title}
+                    alt={`${study.title} website built by Nikosta`}
                     width={600}
                     height={400}
                     className="object-cover transition-transform duration-500 group-hover:scale-110"

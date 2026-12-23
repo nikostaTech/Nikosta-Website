@@ -1,62 +1,72 @@
-"use client"
-
+import type { Metadata } from "next"
 import Link from "next/link"
 import Image from "next/image"
 import { ArrowRight, ExternalLink, Clock } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { PremiumBackButton } from "@/components/premium-back-button"
 
+export const metadata: Metadata = {
+  title: "Web & App Development Portfolio",
+  description:
+    "Websites and software built by Nikosta for healthcare, finance, education and restaurant clients. See the challenge, solution and technology behind each project.",
+}
+
 export default function PortfolioPage() {
   // Sample case studies with unique images for each
   const projects = [
     {
       id: 1,
+      slug: "taxall",
       title: "Taxall",
       category: "Finance Solutions",
       description:
         "Taxall is an AI-powered platform offering easy tax filing, smart calculations, chatbot support, secure access, and report generation.",
-      image: "/taxall23.png",
+      image: "/images/taxall23.webp",
       websiteUrl: "https://taxall.co.in",
       status: "completed",
     },
     {
       id: 6,
-      title: "SPEAKING WARRIOR",
+      slug: "speaking-warrior",
+      title: "Speaking Warrior",
       category: "Coaching & Training",
       description:
         "A comprehensive platform dedicated to cultivating confident public speakers and storytellers through expert coaching, online courses, and personalized training programs.",
-      image: "/speaking.png",
+      image: "/images/speaking.webp",
       websiteUrl: "https://speakingwarrior.in/",
       status: "completed",
     },
     {
       id: 4,
-      title: "MAA AHILYA BAI HOSPITAL",
+      slug: "maa-ahilya-bai-hospital",
+      title: "Maa Ahilya Bai Hospital",
       category: "Medical",
       description:
         "Website for Maa Ahilya Bai Hospital offering services, specialties, emergency care, and patient-friendly information access.",
-      image: "/hospital.png",
+      image: "/images/hospital.webp",
       websiteUrl: "https://maaahilyabai.com/",
       status: "completed",
     },
     {
       id: 2,
+      slug: "tradeneeti",
       title: "Tradeneeti",
       category: "Financial Services Institute",
       description:
         "A Financial Services Institute offering expert solutions in Stock market, investment, and compliance through smart technology, personalized advice, and secure platforms.",
-      image: "/tn1.png",
+      image: "/images/tn1.webp",
       websiteUrl: "https://www.tradeneetiacademy.com/",
       status: "completed",
     },
     
     {
       id: 3,
+      slug: "chilli-restaurant",
       title: "Chilli Restaurant",
       category: "Restaurant website",
       description:
         "A cozy restaurant serving delicious, freshly prepared meals with warm hospitality, vibrant ambiance, and a menu inspired by global flavors.",
-      image: "/chilli.png",
+      image: "/images/chilli.webp",
       websiteUrl: "",
       status: "completed",
     },
@@ -67,28 +77,30 @@ export default function PortfolioPage() {
     //   category: "Medical",
     //   description:
     //     "Developed a machine learning-based system to assist hospitals in early detection using medical image analysis.",
-    //   image: "/cancerdet copy.png",
+    //   image: "/images/cancerdet-copy.webp",
     //   websiteUrl: "",
     //   status: "completed",
     // },
     
     {
       id: 7,
-      title: "MS Video (In Devlopement Phase)",
+      slug: "ms-video",
+      title: "MS Video (In Development Phase)",
       category: "Photography & Videography ",
       description:
         "🚧 Currently in Development - A cutting-edge portfolio platform for professional photographers and videographers featuring advanced galleries, video streaming, and client management systems.",
-      image: "/ms01.png?height=400&width=600&text=MS+Video+Portfolio+%28In+Development%29",
+      image: "/images/ms01.webp",
       websiteUrl: "https://m-svideo.vercel.app/",
       status: "development",
     },
     {
       id: 8,
-      title: "Manglam Event (In Devlopement Phase) ",
+      slug: "manglam-event",
+      title: "Manglam Event (In Development Phase) ",
       category: "Event Management",
       description:
         "🚧 Currently in Development - A premium wedding and event planning platform with over 8 years of experience, creating magical celebrations and transforming dreams into reality with meticulous planning and flawless execution.",
-      image: "/mang01.png?height=400&width=600&text=Manglam+Event+%28In+Development%29",
+      image: "/images/mang01.webp",
       websiteUrl: "https://manglam-event.vercel.app/",
       status: "development",
     },
@@ -104,7 +116,7 @@ export default function PortfolioPage() {
         <div className="container px-4 md:px-6">
           <div className="flex flex-col items-center justify-center space-y-4 text-center">
             <div className="space-y-2">
-              <h1 className="text-3xl font-bold tracking-tighter sm:text-5xl">Case Studies</h1>
+              <h1 className="text-3xl font-bold tracking-tighter sm:text-5xl">Web & App Development Case Studies</h1>
               <p className="max-w-[700px] text-gray-400 md:text-xl/relaxed">
                 Explore our success stories and see how we've helped organizations achieve their technology goals.
               </p>
@@ -133,7 +145,7 @@ export default function PortfolioPage() {
                 <div className="aspect-video overflow-hidden">
                   <Image
                     src={project.image || `/placeholder.svg?height=400&width=600&text=Case+Study+${project.id}`}
-                    alt={project.title}
+                    alt={`${project.title} website screenshot`}
                     width={600}
                     height={400}
                     className="object-cover transition-transform duration-300 group-hover:scale-105"
@@ -143,28 +155,30 @@ export default function PortfolioPage() {
                   <div className="inline-block rounded-full bg-gray-100 px-3 py-1 text-xs w-fit">
                     {project.category}
                   </div>
-                  <h3 className="text-xl font-bold">{project.title}</h3>
+                  <h2 className="text-xl font-bold">{project.title}</h2>
                   <p className="text-sm text-gray-500">{project.description}</p>
 
                   {/* Action buttons */}
                   <div className="flex flex-col gap-2 pt-2">
                     <Link
-                      href={`/portfolio/${project.id}`}
+                      href={`/portfolio/${project.slug}`}
                       className="inline-flex items-center text-sm font-medium text-blue-600 hover:text-blue-700 transition-colors"
                     >
                       {project.status === "development" ? "View Development Progress" : "View Case Study"}
                       <ArrowRight className="ml-1 h-4 w-4" />
                     </Link>
 
-                    <a
-                      href={project.websiteUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center text-sm font-medium text-green-600 hover:text-green-700 transition-colors"
-                    >
-                      <ExternalLink className="mr-1 h-4 w-4" />
-                      {project.status === "development" ? "Preview Development Site" : "Visit Live Website"}
-                    </a>
+                    {project.websiteUrl && (
+                      <a
+                        href={project.websiteUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center text-sm font-medium text-green-600 hover:text-green-700 transition-colors"
+                      >
+                        <ExternalLink className="mr-1 h-4 w-4" />
+                        {project.status === "development" ? "Preview Development Site" : "Visit Live Website"}
+                      </a>
+                    )}
                   </div>
                 </div>
               </div>
