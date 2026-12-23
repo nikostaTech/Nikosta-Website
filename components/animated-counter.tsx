@@ -19,8 +19,10 @@ export function AnimatedCounter({
   suffix = "",
   className = "",
 }: AnimatedCounterProps) {
-  const [count, setCount] = useState(0)
-  const countRef = useRef(0)
+  // Start at the real value so the server-rendered HTML (what search engines and
+  // visitors without JavaScript get) is correct. The count-up restarts from 0 in view.
+  const [count, setCount] = useState(value)
+  const countRef = useRef(value)
   const [ref, inView] = useInView({
     triggerOnce: true,
     threshold: 0.1,
@@ -38,7 +40,8 @@ export function AnimatedCounter({
 
       // Update the counter with a fixed width
       const updateCount = (currentTime: number) => {
-        const elapsedTime = currentTime - startTime
+        // The first frame timestamp can be slightly earlier than startTime
+        const elapsedTime = Math.max(currentTime - startTime, 0)
         const progress = Math.min(elapsedTime / duration, 1)
         const easedProgress = easeOutQuart(progress)
         const currentCount = Math.floor(start + range * easedProgress)
