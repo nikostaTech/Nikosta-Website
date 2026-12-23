@@ -10,7 +10,7 @@ export async function sendEmail(input: Enquiry): Promise<{ success: boolean }> {
   const enquiry = parseEnquiry(input)
   if (!enquiry) return { success: false }
 
-  const { name, email, phone, company, message, website } = enquiry
+  const { name, email, phone, company, need, message, website } = enquiry
   // Tell bots it worked, so they do not try again.
   if (website) return { success: true }
 
@@ -37,6 +37,7 @@ export async function sendEmail(input: Enquiry): Promise<{ success: boolean }> {
     ["Email", email],
     ["Phone", phone],
     ["Company", company],
+    ["Needs", need],
     ["Message", message],
   ].filter(([, value]) => value)
 

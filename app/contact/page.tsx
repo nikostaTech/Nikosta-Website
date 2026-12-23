@@ -8,7 +8,7 @@ export default function ContactPage() {
       <PremiumBackButton href="/" />
 
       {/* Hero Section - Added extra padding at the top for header space */}
-      <section className="w-full mt-16 pt-24 pb-6 sm:pt-28 md:pt-32 md:pb-10 lg:pt-32 lg:pb-8 bg-gradient-to-b from-black via-primary-900 to-secondary-800 text-gray-300">
+      <section className="w-full mt-16 pt-16 pb-28 sm:pt-20 md:pt-24 md:pb-44 bg-gradient-to-b from-black via-primary-900 to-secondary-800 text-gray-300">
         {/* Your content goes here */}
         <div className="container px-4 md:px-6">
           <div className="flex flex-col items-center justify-center space-y-4 text-center">

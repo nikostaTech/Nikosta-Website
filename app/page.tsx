@@ -30,7 +30,7 @@ import { AnimatedCard } from "@/components/animated-card"
 import { TechStackCarousel } from "@/components/tech-stack-carousel"
 import { TypingEffect } from "@/components/typing-effect"
 import { EnhancedTechCard } from "@/components/enhanced-tech-card"
-import { TestimonialCarousel } from "@/components/testimonial-carousel"
+import { TestimonialsSection } from "@/components/testimonials-section"
 import { IndustriesSection } from "@/components/industries-section"
 
 export default function Home() {
@@ -520,7 +520,7 @@ export default function Home() {
       </section>
 
       {/* Testimonials Section */}
-      <TestimonialCarousel />
+      <TestimonialsSection />
 
       {/* CTA Section */}
       <section className="w-full py-24 md:py-32 bg-gradient-to-b from-black to-gray-900 text-white relative overflow-hidden">
