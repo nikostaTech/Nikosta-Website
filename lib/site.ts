@@ -5,6 +5,8 @@ export const site = {
   description:
     "Nikosta builds custom websites, mobile apps and business software, with cloud and data analytics services, for clients worldwide. Get a free project estimate.",
   email: "info@nikosta.in",
+  phone: "+919693380359",
+  phoneDisplay: "+91 96933 80359",
 }
 
 const organizationId = `${site.url}/#organization`
@@ -19,6 +21,7 @@ export const organizationJsonLd = {
   description: site.description,
   foundingDate: "2024",
   email: site.email,
+  telephone: site.phone,
   address: {
     "@type": "PostalAddress",
     streetAddress: "Delta 2",
@@ -30,6 +33,7 @@ export const organizationJsonLd = {
     "@type": "ContactPoint",
     contactType: "sales",
     email: site.email,
+    telephone: site.phone,
     url: `${site.url}/contact`,
     availableLanguage: ["English", "Hindi"],
   },

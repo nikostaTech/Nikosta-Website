@@ -11,6 +11,7 @@ import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
 import { Mail, MapPin, Phone } from "lucide-react"
 import { PremiumBackButton } from "@/components/premium-back-button"
+import { site } from "@/lib/site"
 
 export default function ContactPage() {
   const [formData, setFormData] = useState({
@@ -116,7 +117,9 @@ export default function ContactPage() {
                   <Phone className="h-6 w-6 text-black" />
                   <div>
                     <h3 className="font-medium">Phone</h3>
-                    <p className="text-sm text-gray-500">+91 9304163735</p>
+                    <a href={`tel:${site.phone}`} className="text-sm text-gray-500 hover:text-black">
+                      {site.phoneDisplay}
+                    </a>
                   </div>
                 </div>
               </div>

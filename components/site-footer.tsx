@@ -2,6 +2,7 @@ import Image from "next/image"
 import Link from "next/link"
 import { Github, Linkedin, Twitter, Instagram } from "lucide-react"
 import { services } from "@/lib/services"
+import { site } from "@/lib/site"
 
 export function SiteFooter() {
   return (
@@ -104,10 +105,10 @@ export function SiteFooter() {
               info@nikosta.in
             </a>
             <a
-              href="tel:+919560603635"
+              href={`tel:${site.phone}`}
               className="text-sm text-left text-gray-400 hover:text-primary-500 transition-colors"
             >
-              +91 956060 3635
+              {site.phoneDisplay}
             </a>
           </div>
         </div>
